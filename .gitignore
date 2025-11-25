@@ -1,0 +1,4 @@
+*.pyc
+.DS_Store
+data/mate_in_1.json
+data/mate_in_1.npz
