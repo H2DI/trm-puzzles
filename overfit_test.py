@@ -4,15 +4,15 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader
 import logging
 
-from trm_puzzle.dataset import ChessTRMDataset
-from trm_puzzle.core import TinyRecursiveChessModel, DeepSupervision
-from chess_seq.encoder import MoveEncoder
+from dataset import ChessTRMDataset
+from core import TinyRecursiveChessModel, DeepSupervision
+from encoder import MoveEncoder
 
 
 def run_overfit(
     max_epochs: int = 5000,
     print_every: int = 50,
-    batch_size: int = 64,
+    batch_size: int = 8,
     target_loss: float = 0.1,
 ):
     """
@@ -20,7 +20,7 @@ def run_overfit(
     the training loss <= `target_loss` (or `max_epochs` reached), and
     print the test loss (computed on a held-out batch if available).
     """
-    data_path = "trm_puzzle/data/mate_in_1.npz"
+    data_path = "data/mate_in_1.npz"
     ds = ChessTRMDataset(data_path)
 
     move_encoder = MoveEncoder()

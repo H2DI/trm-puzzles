@@ -3,9 +3,9 @@ from dataclasses import dataclass, field
 
 @dataclass
 class DataConfig:
-    file: str = "trm_puzzle/data/mate_in_1.npz"
+    train_file: str = "data/mate_in_1.npz"
+    val_file: str = "data/mate_in_1_val.npz"
     batch_size: int = 32
-    val_split: float = 0.1
 
 
 @dataclass
@@ -22,11 +22,11 @@ class TrainConfig:
     epochs: int = 20
 
     log_interval: int = 32
-    val_interval: int = 128
+    val_interval: int = 64
     val_batches: int = 32
     log_dir: str = "runs/trm_puzzle"
 
-    checkpoint_steps: int = 2000
+    checkpoint_steps: int = 512
     checkpoint_dir: str = "checkpoints"
     supervision_N = 4
 

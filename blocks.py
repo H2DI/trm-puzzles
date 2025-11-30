@@ -133,7 +133,7 @@ class TinyAttentionBlock(nn.Module):
         )
 
     def forward(self, x):
-        h = self.norm1(x + self.fc1(x, self.rope))
+        h = self.norm1(x + self.fc1(x, rope=self.rope))
         out = self.norm2(h + self.fc2(h))
         return out
 

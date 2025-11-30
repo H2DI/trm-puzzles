@@ -3,7 +3,7 @@ import numpy as np
 import chess
 import argparse
 
-from chess_seq import MoveEncoder
+from encoder import MoveEncoder
 
 # {
 #     "PuzzleId": "001cr",
@@ -79,7 +79,18 @@ def encode_example(board_encoder, move_encoder, fen, opp_uci, sol_uci):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", required=True, help="input json file")
-    parser.add_argument("--output", required=True, help="output .npz file")
+    parser.add_argument(
+        "--train-output", required=True, help="output .npz file for train set"
+    )
+    parser.add_argument(
+        "--val-output", required=True, help="output .npz file for val set"
+    )
+    parser.add_argument(
+        "--val-ratio",
+        type=float,
+        required=True,
+        help="fraction to reserve for validation (0-1)",
+    )
     args = parser.parse_args()
 
     with open(args.input, "r") as f:
@@ -114,8 +125,25 @@ def main():
     X = np.stack(X)
     Y = np.stack(Y)
 
-    np.savez_compressed(args.output, ids=ids, X=X, Y=Y)
-    print(f"Saved {len(ids)} puzzles to {args.output}")
+    N = len(ids)
+    perm = np.random.permutation(N)
+    val_n = int(N * args.val_ratio)
+    val_idx = perm[:val_n]
+    train_idx = perm[val_n:]
+
+    ids_train = ids[train_idx]
+    X_train = X[train_idx]
+    Y_train = Y[train_idx]
+
+    ids_val = ids[val_idx]
+    X_val = X[val_idx]
+    Y_val = Y[val_idx]
+
+    np.savez_compressed(args.train_output, ids=ids_train, X=X_train, Y=Y_train)
+    np.savez_compressed(args.val_output, ids=ids_val, X=X_val, Y=Y_val)
+
+    print(f"Saved {len(ids_train)} puzzles to {args.train_output}")
+    print(f"Saved {len(ids_val)} puzzles to {args.val_output}")
 
 
 if __name__ == "__main__":

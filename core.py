@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 
-from .blocks import ReasoningNet
+from blocks import ReasoningNet
 
 
 class TinyRecursiveChessModel(nn.Module):
