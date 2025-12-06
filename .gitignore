@@ -4,3 +4,5 @@ data/mate_in_1.json
 data/mate_in_1.npz
 *.pt
 /runs
+plots/accuracy_per_iteration.png
+checkpoint_eval_results.json

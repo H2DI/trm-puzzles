@@ -77,8 +77,8 @@ class GQARope(nn.Module):
         # Q: b, h, T, k/h
         Q = Q.view(b, T, h, kh).transpose(1, 2)
         # K, V: b, h/g, T, k/h
-        K = K.reshape(b, T, hg, kh).transpose(1, 2)
-        V = V.reshape(b, T, hg, kh).transpose(1, 2)
+        K = K.reshape(b, T, hg, kh).transpose(1, 2).repeat_interleave(groups, dim=1)
+        V = V.reshape(b, T, hg, kh).transpose(1, 2).repeat_interleave(groups, dim=1)
 
         # Q: b, h, T, k/h
         # K: b, h/g, T, k/h (Applied efficiently to fewer heads)
